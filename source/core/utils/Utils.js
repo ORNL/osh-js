@@ -541,3 +541,35 @@ export function svgToDataURL(svg) {
         return svg;
     }
 }
+
+/**
+ * Resolve fetch credentials mode for ConSys/SWE requests.
+ * Requests authenticating via an explicit Authorization header (Bearer Federation Token
+ * or Basic credentials) use 'same-origin' so cross-origin federated requests do not send
+ * unrelated cookies or require Access-Control-Allow-Credentials: true on peers whose CORS
+ * policy restricts credentials on wildcard origins. Same-origin cookies still apply.
+ */
+export function resolveFetchCredentials(headers) {
+    if (headers && typeof headers === 'object') {
+        if (typeof headers.get === 'function') {
+            const val = headers.get('authorization');
+            if (typeof val === 'string' && val.trim().length > 0) {
+                return 'same-origin';
+            }
+        } else if (Array.isArray(headers)) {
+            for (const entry of headers) {
+                if (Array.isArray(entry) && typeof entry[0] === 'string' && entry[0].toLowerCase() === 'authorization'
+                    && typeof entry[1] === 'string' && entry[1].trim().length > 0) {
+                    return 'same-origin';
+                }
+            }
+        } else {
+            for (const key of Object.keys(headers)) {
+                if (key.toLowerCase() === 'authorization' && typeof headers[key] === 'string' && headers[key].trim().length > 0) {
+                    return 'same-origin';
+                }
+            }
+        }
+    }
+    return 'include';
+}
