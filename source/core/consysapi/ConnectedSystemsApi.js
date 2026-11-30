@@ -15,7 +15,7 @@
  ******************************* END LICENSE BLOCK ***************************/
 
 import WebSocketConnector from "../connector/WebSocketConnector";
-import {assertDefined, isDefined} from "../utils/Utils";
+import {assertDefined, isDefined, resolveFetchCredentials} from "../utils/Utils";
 import MqttTopicConnector from "../connector/MqttTopicConnector";
 import MqttConnector from "../connector/MqttConnector";
 
@@ -125,7 +125,7 @@ class ConnectedSystemsApi {
 
         return fetch(fullUrl, {
                 method: 'GET',
-                credentials: 'include',
+                credentials: resolveFetchCredentials(headers),
                 headers: headers
             }
         ).then(function (response) {
@@ -149,7 +149,7 @@ class ConnectedSystemsApi {
         fetch(fullUrl, {
             method: 'POST',
             headers: headers,
-            credentials: 'include',
+            credentials: resolveFetchCredentials(headers),
             body: jsonPayload
         }).then(function (response) {
             if (!response.ok) {

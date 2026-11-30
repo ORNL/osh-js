@@ -15,6 +15,7 @@
  ******************************* END LICENSE BLOCK ***************************/
 
 import SweCollectionDataParser from "../parsers/consysapi/collection/SweCollectionDataParser";
+import {resolveFetchCredentials} from "../utils/Utils";
 
 class Collection {
     /**
@@ -49,7 +50,7 @@ class Collection {
 
         const jsonResponse = await fetch(fullUrl, {
             method: 'GET',
-            credentials: 'include',
+            credentials: resolveFetchCredentials(headers),
             headers: headers
         }).then((response) => {
             if (!response.ok) {

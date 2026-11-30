@@ -15,7 +15,7 @@
  ******************************* END LICENSE BLOCK ***************************/
 
 import DataConnector from './DataConnector.js';
-import {isDefined} from '../utils/Utils.js';
+import {isDefined, resolveFetchCredentials} from '../utils/Utils.js';
 import {Status} from './Status.js';
 
 /**
@@ -83,7 +83,7 @@ class HttpConnector extends DataConnector {
         const promiseResponse = fetch(fullUrl, {
             method: this.method,
             headers: this.headers,
-            credentials: 'include'
+            credentials: resolveFetchCredentials(this.headers)
         })
             .then(function process(response) {
                 if (!response.ok) {
@@ -121,7 +121,7 @@ class HttpConnector extends DataConnector {
                 'Content-Type': 'application/json',
                 ...this.headers
             },
-            credentials: 'include',
+            credentials: resolveFetchCredentials(this.headers),
             body: payload
         });
     }
