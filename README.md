@@ -1,6 +1,9 @@
 OpenSensorHub Web Client Toolkit Documentation
 ===
 
+> [!IMPORTANT]
+> **Active Development Notice:** This ORNL fork supports [ORNL/oscar](https://github.com/ORNL/oscar), an open-source research and development project from Oak Ridge National Laboratory (ORNL) that is **still under active development**. Features, APIs, and configuration defaults may evolve between releases; please evaluate releases in a non-operational test environment before field use and report OSCAR-related issues via [ORNL/oscar Issues](https://github.com/ORNL/oscar/issues).
+
 OpenSensorHub Web Client toolkit allows you to visualize data from OSH. It provides the necessary tools to build your own web application for monitoring your sensors.
 It is pure javascript framework and does not require third party libraries. A set of external libraries is also available to easily build some part of your views such as
 Leaflet, OpenLayer, Cesium, Chart.js etc..
